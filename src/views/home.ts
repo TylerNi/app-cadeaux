@@ -10,6 +10,12 @@ function wishSentence(count: number): string {
   return `Tu as ${count} souhaits dans ta liste.`;
 }
 
+function ideaCaption(count: number): string {
+  if (count === 0) return 'Aucune proposition';
+  if (count === 1) return '1 proposition';
+  return `${count} propositions`;
+}
+
 function wishCaption(count: number): string {
   if (count === 0) return 'Pas encore de liste';
   if (count === 1) return '1 souhait';
@@ -38,7 +44,7 @@ ${secondaryLink('/who', 'Non, revenir à la liste')}`,
   });
 }
 
-export function homePage(viewer: Viewer, me: Member, others: Member[], wishCounts: Map<number, number>, done: unknown): Html {
+export function homePage(viewer: Viewer, me: Member, others: Member[], wishCounts: Map<number, number>, ideaCounts: Map<number, number>, done: unknown): Html {
   return page({
     title: `Bonjour ${me.name} !`,
     viewer,
@@ -51,7 +57,7 @@ ${section(
   others.length === 0 ? null : 'Appuie sur un nom pour voir sa liste.',
   others.length === 0
     ? emptyState("Personne d'autre n'est encore inscrit.")
-    : memberGrid(others.map((member) => memberTile(member, `/list/${member.id}`, wishCaption(wishCounts.get(member.id) ?? 0)))),
+    : memberGrid(others.map((member) => memberTile(member, `/list/${member.id}`, wishCaption(wishCounts.get(member.id) ?? 0), ideaCaption(ideaCounts.get(member.id) ?? 0)))),
 )}
 ${viewer.isAdmin && secondaryLink('/admin', '🔧 Mode aide')}`,
   });

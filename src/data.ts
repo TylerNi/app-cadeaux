@@ -29,6 +29,9 @@ const deleteMemberStmt = db.prepare('DELETE FROM members WHERE id = ?');
 const countWishesStmt = db.prepare(
   "SELECT member_id, COUNT(*) AS count FROM items WHERE kind = 'wish' GROUP BY member_id",
 );
+const countIdeasStmt = db.prepare(
+  "SELECT member_id, COUNT(*) AS count FROM items WHERE kind = 'idea' GROUP BY member_id",
+);
 const listItemsStmt = db.prepare(`${ITEM_SELECT}
   WHERE items.member_id = ? AND items.kind = ?
   ORDER BY items.created_at DESC, items.id DESC
@@ -89,6 +92,11 @@ export function deleteMember(id: number): void {
 
 export function countWishesByMember(): Map<number, number> {
   const rows = countWishesStmt.all() as { member_id: number; count: number }[];
+  return new Map(rows.map((row) => [row.member_id, row.count]));
+}
+
+export function countIdeasByMember(): Map<number, number> {
+  const rows = countIdeasStmt.all() as { member_id: number; count: number }[];
   return new Map(rows.map((row) => [row.member_id, row.count]));
 }
 

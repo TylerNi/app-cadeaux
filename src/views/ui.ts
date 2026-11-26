@@ -46,8 +46,8 @@ export function actionRow(buttons: Html[]): Html {
   return html`<div class="row">${buttons}</div>`;
 }
 
-export function memberTile(member: Member, href: string, caption: string | null): Html {
-  return html`<a class="tile" href="${href}"><span class="dot ${colorClass(member)}" aria-hidden="true">${member.name.charAt(0).toUpperCase()}</span><span class="tile-name">${member.name}</span>${caption !== null && html`<span class="tile-caption">${caption}</span>`}</a>`;
+export function memberTile(member: Member, href: string, caption: string | null, subcaption: string | null = null): Html {
+  return html`<a class="tile" href="${href}"><span class="dot ${colorClass(member)}" aria-hidden="true">${member.name.charAt(0).toUpperCase()}</span><span class="tile-name">${member.name}</span>${caption !== null && html`<span class="tile-caption">${caption}</span>`}${subcaption !== null && html`<span class="tile-caption">${subcaption}</span>`}</a>`;
 }
 
 export function memberGrid(tiles: Html[]): Html {

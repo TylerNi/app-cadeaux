@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { countWishesByMember, getMember, listMembers } from '../data.js';
+import { countIdeasByMember, countWishesByMember, getMember, listMembers } from '../data.js';
 import { notFound, parseId, redirect, send } from '../http.js';
 import { setMember, viewerOf } from '../viewer.js';
 import { homePage, whoConfirmPage, whoPage } from '../views/home.js';
@@ -14,7 +14,7 @@ homeRouter.get('/', (req, res) => {
     return;
   }
   const others = listMembers().filter((member) => member.id !== me.id);
-  send(res, homePage(viewer, me, others, countWishesByMember(), req.query.done));
+  send(res, homePage(viewer, me, others, countWishesByMember(), countIdeasByMember(), req.query.done));
 });
 
 homeRouter.get('/who', (_req, res) => {
