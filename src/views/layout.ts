@@ -35,14 +35,12 @@ export function page(options: PageOptions): Html {
 <meta name="format-detection" content="telephone=no">
 </head>
 <body>
-<header class="top"><a href="/">🎁 ${APP_NAME}</a></header>
 <main class="main">
 ${back && secondaryLink(back.href, `← ${back.label}`)}
 <h1>${title}</h1>
 ${options.notice}
 ${options.body}
 </main>
-${options.viewer.member && html`<footer class="foot"><p>Tu es ${options.viewer.member.name}${!options.viewer.member.name.endsWith('.') && '.'}</p></footer>`}
 </body>
 </html>
 `;

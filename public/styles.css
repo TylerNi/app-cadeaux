@@ -107,42 +107,10 @@ button:focus {
   outline-offset: 2px;
 }
 
-.top {
-  background: var(--primary);
-}
-
-.top a {
-  display: block;
-  max-width: 37.6471rem;
-  margin: 0 auto;
-  padding: 0.7rem 0.9412rem;
-  color: var(--white);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.top a:focus {
-  outline-color: var(--white);
-  outline-offset: -5px;
-}
-
 .main {
   max-width: 37.6471rem;
   margin: 0 auto;
   padding: 1rem 0.9412rem 2.5rem;
-}
-
-.foot {
-  max-width: 37.6471rem;
-  margin: 0 auto;
-  padding: 1.25rem 0.9412rem 2rem;
-  border-top: 2px solid var(--line);
-  color: var(--muted);
-  text-align: center;
-}
-
-.foot p {
-  margin: 0;
 }
 
 .btn {
