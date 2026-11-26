@@ -94,7 +94,7 @@ ${wishes.length > 0
     )}
 ${ideas !== null &&
   section(
-    `🤫 Idées secrètes pour ${member.name}`,
+    `Idées secrètes pour ${member.name}`,
     `${member.name} ne voit jamais cette partie. Écris-y tes idées de cadeaux : toute la famille les verra, sauf ${member.name}.`,
     html`${secondaryLink(`/list/${member.id}/new?kind=idea`, '+ Ajouter une idée secrète')}
 ${ideas.length > 0
