@@ -32,6 +32,7 @@ export function page(options: PageOptions): Html {
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#1e5c3a">
 <meta name="apple-mobile-web-app-title" content="Cadeaux">
+<meta property="og:title" content="Échange de cadeaux de la famille">
 <meta name="format-detection" content="telephone=no">
 </head>
 <body>
